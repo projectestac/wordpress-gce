@@ -276,7 +276,19 @@ class Default_Calendar_Grid implements Calendar_View
 
      for ($i = $week_starts; $i <= 6; $i++): ?>
                         <th class="simcal-week-day simcal-week-day-<?php echo esc_attr((string) $i); ?>"
+                            <?php
+                            // XTEC ************ MODIFICAT - Use the short name of the week days in small screens. With the
+                            // first letter, all the days are "d" in Catalan
+                            // 2026.12.01 @aginard
+                            ?>
+                            data-screen-small="<?php echo esc_attr($week_days_short[$i]); ?>"
+                            <?php
+                            // ************ ORIGINAL
+                            /*
                             data-screen-small="<?php echo esc_attr(mb_substr($week_days_short[$i], 0, 1, 'UTF-8')); ?>"
+                            */
+                            // ************ FI
+                            ?>
                             data-screen-medium="<?php echo esc_attr($week_days_short[$i]); ?>"
                             data-screen-large="<?php echo esc_attr($week_days_full[$i]); ?>"><?php echo esc_html(
 	$week_days_short[$i],
@@ -286,9 +298,21 @@ class Default_Calendar_Grid implements Calendar_View
      if ($week_starts !== 0):
      	for ($i = 0; $i < $week_starts; $i++): ?>
                             <th class="simcal-week-day simcal-week-day-<?php echo esc_attr((string) $i); ?>"
+                                <?php
+                                // XTEC ************ MODIFICAT - Use the short name of the week days in small screens. With
+                                // the first letter, all the days are "d" in Catalan
+                                // 2026.12.01 @aginard
+                                ?>
+                                data-screen-small="<?php echo esc_attr($week_days_short[$i]); ?>"
+                                <?php
+                                // ************ ORIGINAL
+                                /*
                                 data-screen-small="<?php echo esc_attr(
                                 	mb_substr($week_days_short[$i], 0, 1, 'UTF-8'),
                                 ); ?>"
+                                */
+                                // ************ FI
+                                ?>
                                 data-screen-medium="<?php echo esc_attr($week_days_short[$i]); ?>"
                                 data-screen-large="<?php echo esc_attr($week_days_full[$i]); ?>"><?php echo esc_html(
 	$week_days_short[$i],
@@ -653,6 +677,29 @@ class Default_Calendar_Grid implements Calendar_View
 
 		echo "\t" . '</tr>' . "\n";
 		echo '</tbody>' . "\n";
+
+		// XTEC ************ AFEGIT - Show the events of a day on mouse over, after half a second
+		// 2026.12.01 @aginard
+		echo "<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			if (window.xtecSimcalHover || !window.jQuery) {
+				return;
+			}
+			window.xtecSimcalHover = true;
+			jQuery(document)
+				.on('mouseenter', '.simcal-calendar .simcal-events-dots', function () {
+					var that = this;
+					jQuery(this).data('xtecSimcalTimeout', setTimeout(function () {
+						jQuery(that).removeData('xtecSimcalTimeout').trigger('click');
+					}, 500));
+				})
+				.on('mouseleave', '.simcal-calendar .simcal-events-dots', function () {
+					clearTimeout(jQuery(this).data('xtecSimcalTimeout'));
+					jQuery(this).removeData('xtecSimcalTimeout');
+				});
+		});
+		</script>";
+		// ************ FI
 
 		return ob_get_clean();
 	}

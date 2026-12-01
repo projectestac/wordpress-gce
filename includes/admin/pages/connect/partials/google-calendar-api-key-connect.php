@@ -15,7 +15,17 @@ if (!defined('ABSPATH')) {
 }
 
 $assets_base = isset($assets_base) ? (string) $assets_base : '';
+// XTEC ************ MODIFICAT - Don't show the Google API key of XTECBlocs
+// 2026.12.01 @aginard
 $api_key = isset($api_key) ? (string) $api_key : '';
+if (function_exists('xtec_simcal_network_api_key') && $api_key === xtec_simcal_network_api_key()) {
+	$api_key = '';
+}
+// ************ ORIGINAL
+/*
+$api_key = isset($api_key) ? (string) $api_key : '';
+*/
+// ************ FI
 $mode = isset($sc_google_api_key_mode) ? (string) $sc_google_api_key_mode : 'api_key_step';
 $is_credentials_core = 'credentials_core' === $mode;
 
@@ -156,7 +166,17 @@ $api_key_field_item_class = $is_credentials_core ? 'sc_item sc_core_item_spaced'
     ?>
 		
 
+			<?php
+			// XTEC ************ MODIFICAT - Hide the advertisement of Pro to all users but super admins
+			// 2026.12.01 @aginard
+			if (!$is_credentials_core && is_super_admin()) { ?>
+			<?php
+			// ************ ORIGINAL
+			/*
 			<?php if (!$is_credentials_core) { ?>
+			*/
+			// ************ FI
+			?>
 				
 				<?php esc_html_e('Connect in a single click without API keys, available in the&nbsp;', 'google-calendar-events'); ?>
 				<a href="<?php echo esc_url(

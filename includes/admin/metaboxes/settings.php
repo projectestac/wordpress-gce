@@ -276,8 +276,18 @@ class Settings implements Meta_Box
 				$icon = $tab['icon'] ? $tab['icon'] : 'simcal-icon-panel';
 				$class = $tab['class'] ? $tab['class'] : [];
 
+				// XTEC ************ MODIFICAT - Hide the tab Advanced to all users but super admins. The panel is still in the
+				// form, so that its values are kept
+				// 2026.12.01 @aginard
+				$xtec_style = 'advanced' === $key && !is_super_admin() ? ' style="display: none;"' : '';
+				echo '<li' . $xtec_style . ' class="' .
+					esc_attr($key) .
+				// ************ ORIGINAL
+				/*
 				echo '<li class="' .
 					esc_attr($key) .
+				*/
+				// ************ FI
 					'-settings ' .
 					esc_attr($key) .
 					'-tab ' .
@@ -608,11 +618,23 @@ class Settings implements Meta_Box
 	{
 		?>
 		<table>
+			<?php
+			// XTEC ************ AFEGIT - Hide the header Miscellaneous to all users but super admins
+			// 2026.12.01 @aginard
+			if (is_super_admin()) :
+			// ************ FI
+			?>
 			<thead>
 				<tr>
 					<th colspan="2"><?php esc_html_e('Miscellaneous', 'google-calendar-events'); ?></th>
 				</tr>
 			</thead>
+			<?php
+			// XTEC ************ AFEGIT - Hide the header Miscellaneous to all users but super admins
+			// 2026.12.01 @aginard
+			endif;
+			// ************ FI
+			?>
 			<tbody class="simcal-panel-section">
 				
 				<tr class="simcal-panel-field">
@@ -684,6 +706,17 @@ class Settings implements Meta_Box
       ?>
 					</td>
 					</tr>
+				<?php
+				// XTEC ************ AFEGIT - Hide some calendar fields to all users but super admins. They are still in the form, so that their values are kept
+				// 2026.12.01 @aginard
+				if (!is_super_admin()) :
+				?>
+				</tbody>
+				<tbody class="simcal-panel-section" style="display: none;">
+				<?php
+				endif;
+				// ************ FI
+				?>
 				<tr class="simcal-panel-field">
 					<th>
 						<label for="_calendar_is_static"><?php esc_html_e('Static Calendar', 'google-calendar-events'); ?></label>
@@ -1126,8 +1159,16 @@ class Settings implements Meta_Box
     $cache_freq = esc_attr(get_post_meta($post->ID, '_feed_cache_user_amount', true));
     $cache_unit = esc_attr(get_post_meta($post->ID, '_feed_cache_user_unit', true));
 
+    // XTEC ************ MODIFICAT - Set the default cache to 5 minutes
+    // 2026.12.01 @aginard
+    $cache_freq = intval($cache_freq) && $cache_freq >= 0 ? $cache_freq : 5;
+    $cache_unit = $cache_unit ? $cache_unit : '60';
+    // ************ ORIGINAL
+    /*
     $cache_freq = intval($cache_freq) && $cache_freq >= 0 ? $cache_freq : 2;
     $cache_unit = $cache_unit ? $cache_unit : '3600';
+    */
+    // ************ FI
     ?>
 				<tr class="simcal-panel-field">
 					<th>

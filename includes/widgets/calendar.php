@@ -75,6 +75,15 @@ class Calendar extends \WP_Widget implements Widget
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML wrappers provided by WordPress/theme.
 		echo $args['before_widget'];
 
+		// XTEC ************ AFEGIT - Hide the text "Powered by Simple Calendar" in the widgets
+		// 2026.12.01 @aginard
+		static $xtec_powered_style = false;
+		if (!$xtec_powered_style) {
+			echo '<style>.widget_gce_widget .simcal-powered { display: none !important; }</style>';
+			$xtec_powered_style = true;
+		}
+		// ************ FI
+
 		if (!empty($instance['title'])) {
 			$title = apply_filters('widget_title', $instance['title'], $instance, $this->id_base);
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- before/after_title from theme; title escaped below.
@@ -82,9 +91,33 @@ class Calendar extends \WP_Widget implements Widget
 		}
 
 		$id = isset($instance['calendar_id']) ? absint($instance['calendar_id']) : 0;
+
+		// XTEC ************ AFEGIT - Use the first calendar of the list when the widget doesn't have any calendar, as the
+		// form shows. The Customizer saves an empty widget when it is added and the form isn't changed
+		// 2026.12.01 @aginard
+		if ($id === 0 && empty($instance['calendar_id'])) {
+			$calendars = simcal_get_calendars();
+			$id = empty($calendars) ? 0 : (int) array_key_first($calendars);
+		}
+		// ************ FI
+
+		// XTEC ************ MODIFICAT - Don't show the private calendars, and ask for the password of the calendars
+		// protected with a password
+		// 2026.12.01 @aginard
+		if ($id > 0 && get_post_status($id) !== 'private') {
+			if (post_password_required($id)) {
+				echo get_the_password_form($id);
+			} else {
+				simcal_print_calendar($id);
+			}
+		}
+		// ************ ORIGINAL
+		/*
 		if ($id > 0) {
 			simcal_print_calendar($id);
 		}
+		*/
+		// ************ FI
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML wrappers provided by WordPress/theme.
 		echo $args['after_widget'];

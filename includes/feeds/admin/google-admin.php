@@ -254,6 +254,14 @@ class Google_Admin
 				],
 			],
 		]; ?>
+		<?php
+		// XTEC ************ AFEGIT - Hide the search query and the maximum number of events to all users but super admins
+		// 2026.12.01 @aginard
+		if (!is_super_admin()) {
+			unset($inputs[$this->feed->type]['_google_events_search_query'], $inputs[$this->feed->type]['_google_events_max_results']);
+		}
+		// ************ FI
+		?>
 		<div id="google-settings-panel" class="simcal-panel">
 			<table>
 				<thead>

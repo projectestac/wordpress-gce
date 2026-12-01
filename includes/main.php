@@ -403,6 +403,13 @@ final class Plugin
 		delete_option('simple-calendar_redirect_to_connect');
 		delete_option('simple_calendar_pro_redirect_to_connect');
 
+		// XTEC ************ AFEGIT - Redirect only the super admins to the Connect page after the activation
+		// 2026.12.01 @aginard
+		if (!is_super_admin()) {
+			return;
+		}
+		// ************ FI
+
 		$force_pro_welcome =
 			$addon_flag &&
 			(!function_exists('simcal_has_existing_pro_connect_configuration') ||

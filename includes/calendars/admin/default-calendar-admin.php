@@ -114,6 +114,17 @@ class Default_Calendar_Admin
      ?>
 				</td>
 			</tr>
+			<?php
+			// XTEC ************ AFEGIT - Hide some calendar fields to all users but super admins. They are still in the form, so that their values are kept
+			// 2026.12.01 @aginard
+			if (!is_super_admin()) :
+			?>
+			</tbody>
+			<tbody class="simcal-panel-section" style="display: none;">
+			<?php
+			endif;
+			// ************ FI
+			?>
 			<tr class="simcal-panel-field simcal-default-calendar-grid" style="display: none;">
 				<th><label for="_default_calendar_trim_titles"><?php esc_html_e(
     	'Trim Event Titles',
@@ -155,6 +166,17 @@ class Default_Calendar_Admin
      ?>
 				</td>
 			</tr>
+			<?php
+			// XTEC ************ AFEGIT - Hide some calendar fields to all users but super admins. They are still in the form, so that their values are kept
+			// 2026.12.01 @aginard
+			if (!is_super_admin()) :
+			?>
+			</tbody>
+			<tbody class="simcal-panel-section">
+			<?php
+			endif;
+			// ************ FI
+			?>
 			<tr class="simcal-panel-field simcal-default-calendar-grid" style="display: none;">
 				<th><label for="_default_calendar_grid_desktop_list_mobile"><?php esc_html_e(
     	'Switch to List View on Mobile',
@@ -345,7 +367,19 @@ class Default_Calendar_Admin
    	? $settings['default-calendar']['days_events_color']
    	: '#000000';
    ?>
+			<?php
+			// XTEC ************ MODIFICAT - Hide the styles of the calendar to all users but super admins. They are still in
+			// the form, so that their values are kept
+			// 2026.12.01 @aginard
+			?>
+			<tbody class="simcal-panel-section"<?php echo is_super_admin() ? '' : ' style="display: none;"'; ?>>
+			<?php
+			// ************ ORIGINAL
+			/*
 			<tbody class="simcal-panel-section">
+			*/
+			// ************ FI
+			?>
 			<tr class="simcal-panel-field simcal-default-calendar-grid simcal-default-calendar-list" style="display: none;">
 				<th><label for="_default_calendar_style_theme"><?php esc_html_e('Theme', 'google-calendar-events'); ?></label></th>
 				<td>

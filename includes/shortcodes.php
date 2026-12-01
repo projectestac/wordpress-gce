@@ -53,6 +53,11 @@ class Shortcodes
 		// @deprecated legacy shortcode
 		add_shortcode('gcal', [$this, 'print_calendar']);
 
+		// XTEC ************ AFEGIT - Legacy shortcode of the plugin, used in old blogs
+		// 2026.12.01 @aginard
+		add_shortcode('google-calendar-events', [$this, 'print_calendar']);
+		// ************ FI
+
 		do_action('simcal_add_shortcodes');
 	}
 

@@ -147,6 +147,19 @@ class Menus
 			});
 		}
 
+		// XTEC ************ AFEGIT - Hide the menu Connect to all users but super admins. The page is still available,
+		// because other pages of the plugin link to it
+		// 2026.12.01 @aginard
+		if (!is_super_admin()) {
+			remove_submenu_page(self::$main_menu, 'simple-calendar_settings');
+		}
+		// ************ FI
+
+		// XTEC ************ AFEGIT - Hide the menus Settings, Add-ons and Tools to all users but super admins
+		// 2026.12.01 @aginard
+		if (is_super_admin()) {
+		// ************ FI
+
 		// Old Settings UI lives under Misc Settings now.
 		add_submenu_page(
 			self::$main_menu,
@@ -183,6 +196,11 @@ class Menus
 				$page->html();
 			},
 		);
+
+		// XTEC ************ AFEGIT - Hide the menus Settings, Add-ons and Tools to all users but super admins
+		// 2026.12.01 @aginard
+		}
+		// ************ FI
 
 		do_action('simcal_admin_add_menu_items');
 	}
@@ -232,7 +250,14 @@ class Menus
 	 */
 	public static function plugin_row_meta($meta_links, $file)
 	{
+		// XTEC ************ MODIFICAT - Hide the link to the add-ons to all users but super admins
+		// 2026.12.01 @aginard
+		if (self::$plugin == $file && is_super_admin()) {
+		// ************ ORIGINAL
+		/*
 		if (self::$plugin == $file) {
+		*/
+		// ************ FI
 			$links = [];
 			$links['add-ons'] =
 				'<a href="' .

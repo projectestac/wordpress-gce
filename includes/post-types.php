@@ -397,6 +397,13 @@ class Post_Types
 				if (is_admin() && !defined('DOING_AJAX')) {
 					return '';
 				} else {
+					// XTEC ************ AFEGIT - Ask for the password of the calendars protected with a password
+					// 2026.12.01 @aginard
+					if (post_password_required($post)) {
+						return get_the_password_form($post);
+					}
+					// ************ FI
+
 					ob_start();
 					simcal_print_calendar($post);
 					return ob_get_clean();

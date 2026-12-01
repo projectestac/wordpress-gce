@@ -159,6 +159,13 @@ if (!$should_hide_progress) {
 	include SIMPLE_CALENDAR_PATH . 'includes/admin/pages/components/progress.php';
 	return;
 }
+
+// XTEC ************ AFEGIT - Hide the rating request and the advertisement of Pro to all users but super admins
+// 2026.12.01 @aginard
+if (!is_super_admin()) {
+	return;
+}
+// ************ FI
 ?>
 <div class="sc_connect_sidebar_stack">
 	<div class="sc_setup_card sc_connect_rating_card">

@@ -96,6 +96,11 @@ class Meta_Boxes
 
 		$addons = apply_filters('simcal_installed_addons', []);
 		if (empty($addons)) {
+			// XTEC ************ AFEGIT - Hide the advertisement of the add-ons to all users but super admins
+			// 2026.12.01 @aginard
+			if (is_super_admin()) {
+			// ************ FI
+
 			// Premium add-on feature list and upsell.
 			add_meta_box(
 				'simcal-upgrade',
@@ -105,6 +110,11 @@ class Meta_Boxes
 				'side',
 				'default',
 			);
+
+			// XTEC ************ AFEGIT - Hide the advertisement of the add-ons to all users but super admins
+			// 2026.12.01 @aginard
+			}
+			// ************ FI
 
 			// Removing coupon code + mailing list sign-up for now. 9/26/16
 			/*

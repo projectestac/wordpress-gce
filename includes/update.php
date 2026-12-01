@@ -147,6 +147,13 @@ class Update
 
 		delete_transient('_simple-calendar_activation_redirect');
 
+		// XTEC ************ AFEGIT - Redirect only the super admins to the Connect page after the activation
+		// 2026.12.01 @aginard
+		if (!is_super_admin()) {
+			return;
+		}
+		// ************ FI
+
 		// Do not redirect if already on welcome page screen.
 		if (!empty($_GET['page']) && in_array($_GET['page'], ['simple-calendar_settings'], true)) {
 			return;
