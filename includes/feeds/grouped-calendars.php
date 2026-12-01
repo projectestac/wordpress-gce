@@ -106,17 +106,25 @@ class Grouped_Calendars extends Feed
 	public function get_events()
 	{
 		$ids = $this->calendars_ids;
-		$events = get_transient('_simple-calendar_feed_id_' . strval($this->post_id) . '_' . $this->type);
+		$transient_key = '_simple-calendar_feed_id_' . strval($this->post_id) . '_' . $this->type;
+		$force_refresh = simcal_request_updates_feed_cache();
+		$events = $force_refresh ? false : get_transient($transient_key);
 
 		if (empty($events) && !empty($ids) && is_array($ids)) {
 			$events = [];
 
-			foreach ($ids as $cal_id) {
+			foreach ($ids as $priority => $cal_id) {
 				$calendar = simcal_get_calendar(intval($cal_id));
 
 				simcal_delete_feed_transients($cal_id);
 
 				if ($calendar instanceof Calendar) {
+					foreach ($calendar->events as $event_group) {
+						foreach ($event_group as $event) {
+							$event->calendar_priority = $priority;
+						}
+					}
+
 					// Sometimes the calendars might have events at the same time from different calendars
 					// When merging the arrays together some of the events will be lost because the keys are the same and one will overwrite the other
 					// This snippet checks if the key already exists in the master events array and if it does it subtracts 1 from it to make the key unique and then unsets the original key.
@@ -141,13 +149,16 @@ class Grouped_Calendars extends Feed
 					$events = $this->array_filter_key($events, [$this, 'filter_events_after']);
 				}
 
-				set_transient(
-					'_simple-calendar_feed_id_' . strval($this->post_id) . '_' . $this->type,
-					$events,
-					absint($this->cache)
-				);
+				set_transient($transient_key, $events, max(absint($this->cache), 1));
+			} elseif ($force_refresh) {
+				delete_transient($transient_key);
 			}
+		} elseif ($force_refresh) {
+			delete_transient($transient_key);
 		}
+
+		// A forced refresh with no child calendars leaves $events false. Sorting that fatals.
+		$events = is_array($events) ? $events : [];
 
 		// Sort events by start time before returning
 		uasort($events, [$this, 'sort_by_start_time']);

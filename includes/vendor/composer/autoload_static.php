@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitb5ed956fdb6907decf522066aa516fae
+class ComposerStaticInit239cd95f4e4fbba19445d4fb34236d7b
 {
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
@@ -19,6 +19,7 @@ class ComposerStaticInitb5ed956fdb6907decf522066aa516fae
         'SimpleCalendar\\Admin\\Ajax' => __DIR__ . '/../..' . '/admin/ajax.php',
         'SimpleCalendar\\Admin\\Assets' => __DIR__ . '/../..' . '/admin/assets.php',
         'SimpleCalendar\\Admin\\Bulk_Actions' => __DIR__ . '/../..' . '/admin/bulk-actions.php',
+        'SimpleCalendar\\Admin\\Connect_Menu' => __DIR__ . '/../..' . '/admin/connect-menu.php',
         'SimpleCalendar\\Admin\\Fields\\Checkbox' => __DIR__ . '/../..' . '/admin/fields/checkbox.php',
         'SimpleCalendar\\Admin\\Fields\\Date_Picker' => __DIR__ . '/../..' . '/admin/fields/date-picker.php',
         'SimpleCalendar\\Admin\\Fields\\Datetime_Format' => __DIR__ . '/../..' . '/admin/fields/datetime-format.php',
@@ -28,11 +29,13 @@ class ComposerStaticInitb5ed956fdb6907decf522066aa516fae
         'SimpleCalendar\\Admin\\Fields\\Select' => __DIR__ . '/../..' . '/admin/fields/select.php',
         'SimpleCalendar\\Admin\\Fields\\Standard' => __DIR__ . '/../..' . '/admin/fields/standard.php',
         'SimpleCalendar\\Admin\\Fields\\Textarea' => __DIR__ . '/../..' . '/admin/fields/textarea.php',
+        'SimpleCalendar\\Admin\\License_Manager' => __DIR__ . '/../..' . '/admin/license-manager.php',
         'SimpleCalendar\\Admin\\Menus' => __DIR__ . '/../..' . '/admin/menus.php',
         'SimpleCalendar\\Admin\\Meta_Boxes' => __DIR__ . '/../..' . '/admin/meta-boxes.php',
         'SimpleCalendar\\Admin\\Metaboxes\\Attach_Calendar' => __DIR__ . '/../..' . '/admin/metaboxes/attach-calendar.php',
         'SimpleCalendar\\Admin\\Metaboxes\\Get_Shortcode' => __DIR__ . '/../..' . '/admin/metaboxes/get-shortcode.php',
         'SimpleCalendar\\Admin\\Metaboxes\\Newsletter' => __DIR__ . '/../..' . '/admin/metaboxes/newsletter.php',
+        'SimpleCalendar\\Admin\\Metaboxes\\Sc_Event_Details' => __DIR__ . '/../..' . '/admin/metaboxes/sc-event-details.php',
         'SimpleCalendar\\Admin\\Metaboxes\\Settings' => __DIR__ . '/../..' . '/admin/metaboxes/settings.php',
         'SimpleCalendar\\Admin\\Metaboxes\\Upgrade_To_Premium' => __DIR__ . '/../..' . '/admin/metaboxes/upgrade-to-premium.php',
         'SimpleCalendar\\Admin\\Notice' => __DIR__ . '/../..' . '/admin/notice.php',
@@ -47,7 +50,6 @@ class ComposerStaticInitb5ed956fdb6907decf522066aa516fae
         'SimpleCalendar\\Admin\\Pages\\System_Status' => __DIR__ . '/../..' . '/admin/pages/system-status.php',
         'SimpleCalendar\\Admin\\Post_Types' => __DIR__ . '/../..' . '/admin/post-types.php',
         'SimpleCalendar\\Admin\\Updater' => __DIR__ . '/../..' . '/admin/updater.php',
-        'SimpleCalendar\\Admin\\Welcome' => __DIR__ . '/../..' . '/admin/welcome.php',
         'SimpleCalendar\\Ajax' => __DIR__ . '/../..' . '/ajax.php',
         'SimpleCalendar\\Assets' => __DIR__ . '/../..' . '/assets.php',
         'SimpleCalendar\\Browser' => __DIR__ . '/../..' . '/browser.php',
@@ -57,12 +59,19 @@ class ComposerStaticInitb5ed956fdb6907decf522066aa516fae
         'SimpleCalendar\\Calendars\\Views\\Default_Calendar_List' => __DIR__ . '/../..' . '/calendars/views/default-calendar-list.php',
         'SimpleCalendar\\Events\\Event' => __DIR__ . '/../..' . '/events/event.php',
         'SimpleCalendar\\Events\\Event_Builder' => __DIR__ . '/../..' . '/events/event-builder.php',
+        'SimpleCalendar\\Events\\Event_Schema' => __DIR__ . '/../..' . '/events/event-schema.php',
         'SimpleCalendar\\Events\\Events' => __DIR__ . '/../..' . '/events/events.php',
         'SimpleCalendar\\Feeds\\Admin\\Google_Admin' => __DIR__ . '/../..' . '/feeds/admin/google-admin.php',
         'SimpleCalendar\\Feeds\\Admin\\Grouped_Calendars_Admin' => __DIR__ . '/../..' . '/feeds/admin/grouped-calendars-admin.php',
+        'SimpleCalendar\\Feeds\\Admin\\Ics_Feed_Admin' => __DIR__ . '/../..' . '/feeds/admin/ics-feed-admin.php',
+        'SimpleCalendar\\Feeds\\Admin\\Sc_Event_Admin' => __DIR__ . '/../..' . '/feeds/admin/sc-event-admin.php',
         'SimpleCalendar\\Feeds\\Auth_Service_Helpers' => __DIR__ . '/../..' . '/oauthhelper/class-oauth-service.php',
         'SimpleCalendar\\Feeds\\Google' => __DIR__ . '/../..' . '/feeds/google.php',
         'SimpleCalendar\\Feeds\\Grouped_Calendars' => __DIR__ . '/../..' . '/feeds/grouped-calendars.php',
+        'SimpleCalendar\\Feeds\\Ics_Feed' => __DIR__ . '/../..' . '/feeds/ics-feed.php',
+        'SimpleCalendar\\Feeds\\Sc_Event' => __DIR__ . '/../..' . '/feeds/sc-event.php',
+        'SimpleCalendar\\Frontend\\Sc_Event_Single' => __DIR__ . '/../..' . '/frontend/sc-event-single.php',
+        'SimpleCalendar\\Ics_Export' => __DIR__ . '/../..' . '/ics-export.php',
         'SimpleCalendar\\Installation' => __DIR__ . '/../..' . '/installation.php',
         'SimpleCalendar\\Objects' => __DIR__ . '/../..' . '/objects.php',
         'SimpleCalendar\\Plugin' => __DIR__ . '/../..' . '/main.php',
@@ -80,7 +89,7 @@ class ComposerStaticInitb5ed956fdb6907decf522066aa516fae
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInitb5ed956fdb6907decf522066aa516fae::$classMap;
+            $loader->classMap = ComposerStaticInit239cd95f4e4fbba19445d4fb34236d7b::$classMap;
 
         }, null, ClassLoader::class);
     }
